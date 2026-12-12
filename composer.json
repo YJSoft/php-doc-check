@@ -11,10 +11,10 @@
     ],
     "minimum-stability": "stable",
     "require": {
-        "nikic/php-parser": "^4.2",
+        "nikic/php-parser": "^5.0",
         "wp-cli/php-cli-tools": "^0.11.11 || ^0.12.0",
         "ulrichsg/getopt-php": "^4.0",
-        "phpdocumentor/reflection-docblock": "^4.3|^5.0"
+        "phpdocumentor/reflection-docblock": "^5.3 || ^6.0"
     },
     "bin": [
         "bin/php-doc-check"

@@ -39,7 +39,7 @@ final class CyclomaticComplexityTest extends \PHPUnit\Framework\TestCase
     public function testCanCalculateCaseComplexity()
     {
         $node = $this->createMock(\PhpParser\Node\Stmt\Case_::class);
-        $node->cond = true;
+        $node->cond = new \PhpParser\Node\Expr\Variable('a');
         $metric = new CyclomaticComplexity();
         $this->assertEquals(2, $metric->getValue($node));
     }

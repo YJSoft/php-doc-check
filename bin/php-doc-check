@@ -38,20 +38,7 @@ if ($arguments['help']) {
     exit;
 }
 
-$lexer = new \PhpParser\Lexer\Emulative(
-    array(
-        'usedAttributes' => array(
-            'startLine',
-            'endLine',
-            'comments',
-        ),
-    )
-);
-
-$parser = (new \PhpParser\ParserFactory)->create(
-    \PhpParser\ParserFactory::PREFER_PHP7,
-    $lexer
-);
+$parser = (new \PhpParser\ParserFactory)->createForNewestSupportedVersion();
 
 $analysisResults = array();
 $fileFinder = new \NdB\PhpDocCheck\FileFinder();

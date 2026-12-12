@@ -38,11 +38,11 @@ class MetricChecker extends \PhpParser\NodeVisitorAbstract
             $name = 'Anonymous function';
             if (\property_exists($node, 'name')) {
                 $parent = $node->getAttribute('parent');
-                if (!empty($parent) && \property_exists($parent, 'namespacedName')) {
+                if (!empty($parent) && isset($parent->namespacedName)) {
                     $name = $parent->namespacedName . '::';
                     $name .= $node->name . '()';
                 }
-                if (\property_exists($node, 'namespacedName')) {
+                if (isset($node->namespacedName)) {
                     $name = $node->namespacedName . '()';
                 }
             }

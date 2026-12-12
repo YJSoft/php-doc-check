@@ -57,16 +57,16 @@ class InvalidFileNode implements \PhpParser\Node
         return array();
     }
 
-    public function getDocComment()
+    public function getDocComment() : ?\PhpParser\Comment\Doc
     {
         return null;
     }
 
-    public function setDocComment(\PhpParser\Comment\Doc $docComment)
+    public function setDocComment(\PhpParser\Comment\Doc $docComment) : void
     {
     }
 
-    public function setAttribute(string $key, $value)
+    public function setAttribute(string $key, $value) : void
     {
     }
 
@@ -85,7 +85,7 @@ class InvalidFileNode implements \PhpParser\Node
         return array();
     }
 
-    public function setAttributes(array $attributes)
+    public function setAttributes(array $attributes) : void
     {
     }
 }

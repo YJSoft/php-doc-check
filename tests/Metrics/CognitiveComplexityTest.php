@@ -39,7 +39,7 @@ final class CognitiveComplexityTest extends \PHPUnit\Framework\TestCase
     public function testCanCalculateCaseComplexity()
     {
         $node = $this->createMock(\PhpParser\Node\Stmt\Case_::class);
-        $node->cond = true;
+        $node->cond = new \PhpParser\Node\Expr\Variable('a');
         $metric = new CognitiveComplexity();
         $this->assertEquals(0, $metric->getValue($node));
     }
@@ -50,7 +50,7 @@ final class CognitiveComplexityTest extends \PHPUnit\Framework\TestCase
         $nodeIf1->method('getType')->willReturn('Stmt_If');
         $nodeIf2 = $this->createMock(\PhpParser\Node\Stmt\If_::class);
         $nodeIf2->method('getType')->willReturn('Stmt_If');
-        $nodeIf2->stmts = $nodeIf1;
+        $nodeIf2->stmts = [$nodeIf1];
 
         $node = $this->createMock(\PhpParser\Node\Stmt\Function_::class);
         $node->stmts = array(
